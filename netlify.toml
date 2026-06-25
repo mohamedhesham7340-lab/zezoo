@@ -1,0 +1,25 @@
+# Static site - Next.js output: "export" (no server-side)
+# IMPORTANT: Disable "Essential Next.js" plugin in Netlify dashboard
+# Site Settings > Build & Deploy > Build Image > Plugins > remove @netlify/plugin-nextjs
+
+[build]
+  command = "next build"
+  publish = "out"
+  environment = { NODE_ENV = "production" }
+
+# Static SPA fallback
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Custom headers for caching
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
